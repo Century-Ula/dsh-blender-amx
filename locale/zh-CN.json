@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "dsh-Blender-Amx",
+    "description": "在 DeepSeek Harness 里驱动 Blender：实时视口工具、内置建模技能，以及一个能看到同一会话的面板。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

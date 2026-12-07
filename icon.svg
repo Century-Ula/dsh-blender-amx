@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="dsh-Blender-Amx">
+  <title>dsh-Blender-Amx</title>
+  <g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 6.5 55 19.5v25L32 57.5 9 44.5v-25z"/>
+    <path d="M32 57.5V32"/>
+    <path d="M9 19.5 32 32l23-12.5"/>
+    <path d="M20.5 12.8 43.5 25.8"/>
+  </g>
+  <circle cx="32" cy="32" r="4.2" fill="currentColor" stroke="none"/>
+</svg>

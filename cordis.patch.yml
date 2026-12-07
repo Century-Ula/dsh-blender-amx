@@ -1,0 +1,8 @@
+- insert:
+    - id: dsh-blender-amx
+      name: dsh-blender-amx
+      config:
+          # 15 tools are registered as blender_<verb>; keep this in sync with the
+          # addon side and with what agents expect (the upstream plugin used the
+          # same prefix, so migrating agents needs no renaming).
+          namespace: blender_

@@ -1,0 +1,55 @@
+{
+  "name": "dsh-blender-amx",
+  "version": "2.1.0",
+  "private": true,
+  "description": "dsh-Blender-Amx: original clean-room Blender control engine for DeepSeek Harness - 15 blender_* tools, headless workers, job ledger and a licensed contract layer. No DSH sidebar UI: drive it from tools and the /amx console.",
+  "type": "module",
+  "main": "./adapter/plugin.mjs",
+  "exports": {
+    ".": "./adapter/plugin.mjs",
+    "./core": "./core/index.mjs",
+    "./adapter/plugin": "./adapter/plugin.mjs",
+    "./adapter/tools": "./adapter/tools.mjs",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "files": [
+    "addon",
+    "adapter",
+    "core",
+    "docs",
+    "skills",
+    "locale",
+    "icon.svg",
+    "tools",
+    "cordis.patch.yml",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node tests/core.test.mjs && node tests/adapter.test.mjs && node tests/plugin.test.mjs && node tests/api.test.mjs && node tests/rtplan.test.mjs && node tests/p3.test.mjs && node tests/ops.test.mjs",
+    "test:plugin": "node tests/plugin.test.mjs && node tests/api.test.mjs && node tests/rtplan.test.mjs",
+    "test:licensing": "node tests/licensing.test.mjs",
+    "test:gui": "node tests/gui.test.mjs",
+    "test:adapter-gui": "node tests/adapter-gui.test.mjs",
+    "test:headless": "node tests/headless.test.mjs",
+    "addon:selftest": "node core/cli.mjs selftest",
+    "doctor": "node core/cli.mjs doctor --json",
+    "check": "node core/cli.mjs status --json",
+    "license:status": "node core/cli.mjs license --json",
+    "build:dist": "node tools/build-dist.mjs",
+    "publish:private": "node tools/publish.mjs",
+    "test:ops": "node tests/ops.test.mjs",
+    "test:qc": "python tests/contract_qc.py"
+  }
+}

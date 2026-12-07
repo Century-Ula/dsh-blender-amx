@@ -1,0 +1,9 @@
+Copyright (c) 2026 BlenderCore authors. All rights reserved.
+
+BlenderCore is a private, proprietary project. No part of it may be copied,
+modified, distributed, sublicensed, or used in any product without the prior
+written permission of the copyright holder.
+
+This repository contains no third-party add-on or runtime code. Blender is not
+bundled, redistributed, or modified by this project; it is only launched on the
+user's own machine where the user installed it.
