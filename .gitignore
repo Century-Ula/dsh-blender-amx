@@ -1,0 +1,10 @@
+node_modules/
+dist/
+releases/
+logs/
+reports/
+verify/
+.dsh-butler/
+_publish-tools/
+*.zip
+*.log
