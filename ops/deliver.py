@@ -15,7 +15,7 @@ Ops in the contract directory: deliver_export, deliver_verify, deliver_help.
 import os
 
 from . import registry
-from ._util import bpy_module, read_json, stamp
+from ._util import bpy_module, read_json, stamp, write_json
 from .errors import OpsError
 
 FORMATS = {
@@ -65,12 +65,36 @@ def _target_objects(names):
     return out
 
 
+def _export_blockers(objects):
+    """Pre-export facts from O16: no material, no faces, unapplied transform, shared mesh."""
+    blockers = []
+    owners = {}
+    for obj in objects:
+        if obj.type != "MESH":
+            continue
+        mesh = obj.data
+        if not mesh.materials:
+            blockers.append({"object": obj.name, "code": "NO_MATERIAL", "detail": "mesh has no material slot"})
+        if not len(mesh.polygons):
+            blockers.append({"object": obj.name, "code": "NO_FACES", "detail": "mesh has no polygons"})
+        if any(abs(value - 1.0) > 1e-4 for value in obj.scale) or any(abs(value) > 1e-4 for value in obj.rotation_euler):
+            blockers.append({"object": obj.name, "code": "UNAPPLIED_TRANSFORM",
+                             "detail": "scale %s rotation %s" % (tuple(round(v, 6) for v in obj.scale),
+                                                                 tuple(round(v, 6) for v in obj.rotation_euler))})
+        owners.setdefault(mesh.name, []).append(obj.name)
+    for mesh_name, names in owners.items():
+        if len(names) > 1:
+            blockers.append({"object": names[0], "code": "SHARED_MESH",
+                             "detail": "%d objects share mesh %r: %s" % (len(names), mesh_name, ", ".join(names))})
+    return blockers
+
+
 @registry.register(
     "deliver",
     "export",
     kind="write",
-    args=["path", "format", "objects", "applyModifiers", "selectionOnly"],
-    help="Export the selection (or named objects) with Blender's own operators, then verify the file exists.",
+    args=["path", "format", "objects", "applyModifiers", "selectionOnly", "strict", "manifestPath"],
+    help="Export the selection (or named objects) with Blender's own operators, then verify the file exists, report its sha256 and optionally write a manifest receipt; strict=true refuses on export blockers (no material, no faces, unapplied transform, shared mesh).",
 )
 def deliver_export(args):
     path = str(args.get("path") or "").strip()
@@ -89,6 +113,14 @@ def deliver_export(args):
     objects = _target_objects(_as_list(args.get("objects")))
     apply_modifiers = args.get("applyModifiers") is not False
     selection_only = bool(args.get("selectionOnly"))
+    strict = bool(args.get("strict"))
+    blockers = _export_blockers(objects)
+    if strict and blockers:
+        raise OpsError(
+            "STRICT_BLOCKED",
+            "%d export blocker(s) on the selected objects" % len(blockers),
+            hint="; ".join("%s: %s" % (item["code"], item["object"]) for item in blockers[:8]),
+        )
 
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     for obj in objects:
@@ -114,16 +146,40 @@ def deliver_export(args):
             hint="check the addon log; some operators write next to the path or refuse silently",
         )
     size = os.path.getsize(path)
-    return {
+    digest = _digest(path)
+    result = {
         "path": os.path.abspath(path),
         "format": fmt,
         "bytes": size,
+        "sha256": digest,
         "objects": [obj.name for obj in objects],
         "applyModifiers": apply_modifiers,
         "selectionOnly": selection_only,
+        "strict": strict,
+        "blockers": blockers,
         "exportedAt": stamp(),
         "note": "size is the only proof available without re-importing; deliver_verify checks it again later.",
     }
+    manifest_path = str(args.get("manifestPath") or "").strip()
+    if manifest_path:
+        manifest_path = os.path.abspath(manifest_path)
+        os.makedirs(os.path.dirname(manifest_path), exist_ok=True)
+        record = {
+            "kind": "deliver-export-manifest",
+            "version": 1,
+            "createdAt": stamp(),
+            "files": [{
+                "path": result["path"],
+                "bytes": size,
+                "sha256": digest,
+                "format": fmt,
+                "objects": result["objects"],
+                "applyModifiers": apply_modifiers,
+            }],
+        }
+        write_json(manifest_path, record)
+        result["manifestPath"] = manifest_path
+    return result
 
 
 def _digest(path):

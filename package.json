@@ -1,6 +1,6 @@
 {
   "name": "dsh-blender-amx",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "private": true,
   "description": "dsh-Blender-Amx: original clean-room Blender control engine for DeepSeek Harness - 15 blender_* tools, headless workers, job ledger and a licensed contract layer. No DSH sidebar UI: drive it from tools and the /amx console.",
   "type": "module",

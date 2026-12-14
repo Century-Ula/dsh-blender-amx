@@ -4,6 +4,22 @@ dsh-Blender-Amx follows a simple release cadence; each release is a closed-sourc
 build distributed from the private repository. Entries before 2.0.0 predate the
 rename and are kept verbatim under their original name.
 
+## [2.2.0] — 2026-12-14
+
+创作能力迭代，工具面与命令面不变（仍是 15 个 `blender_*`，未新增/改名命令、路径或默认数值）。
+
+### 已落地
+- `ops/material.py`：PBR 贴图槽（`baseColor` / `metallic` / `roughness` / `normal` / `ao`），
+  按槽位设置色彩空间与插值并接线到材质节点；仍为纯声明式实现，不依赖 bpy。
+- `ops/uv.py`：新增 `_newell_2d` 与 `_texel_density`，输出 UV 纹素密度统计。
+- `ops/audit.py`：新增硬表面着色审计，`DEFAULT_SHARP_ANGLE = 30.0`，报告
+  `HARD_EDGES_UNBEVELED` / `NO_WEIGHTED_NORMALS`；场景清单按 `manifest` 统计孤立数据块。
+- `ops/deliver.py`：导出前置门禁（`strict` / `manifestPath`）阻断
+  `NO_MATERIAL` / `NO_FACES` / `UNAPPLIED_TRANSFORM` / `SHARED_MESH`，回执记录 sha256。
+- `ops/qc_rendern.py`：支持 `.blend` 直接渲染输入（保留场景自身的材质、世界与灯光），
+  并从 `.blend` 读取几何边界（包围盒）。
+- 新增 `tests/cases_tank100.py` 回归用例，覆盖上述能力。
+
 ## [2.1.0] — 2026-11-28
 
 技术迭代，参照上游 `dsh-blender-plugin` v3.x 的能力面，并把本机已有资源

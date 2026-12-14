@@ -17,6 +17,10 @@ from .errors import OpsError
 # "degenerate" threshold is around here for unit-scale meshes.
 AREA_EPS = 1e-9
 SCALE_EPS = 1e-4
+# Hard-surface shading threshold, in degrees. Anything at or above this is a
+# hard edge: it needs a bevel (or at least a sharp mark) and a weighted normal,
+# otherwise the render reads as plastic.
+DEFAULT_SHARP_ANGLE = 30.0
 
 
 def _as_list(value):
@@ -47,7 +51,40 @@ def _meshes(names, selection_only=False):
     return [obj for obj in pool if obj.type == "MESH"]
 
 
-def _audit_one(obj):
+def _hard_surface(obj, bm, sharp_angle_deg):
+    """Shading facts a render cannot show: edge sharpness, bevels, normals."""
+    angles = []
+    manifold = 0
+    for edge in bm.edges:
+        if len(edge.link_faces) == 2:
+            manifold += 1
+            angles.append(edge.calc_face_angle(0.0) * 57.29577951308232)
+    sharp = sum(1 for angle in angles if angle >= sharp_angle_deg)
+    modifiers = [mod.type for mod in obj.modifiers]
+    bevel_weights = False
+    try:
+        bevel_weights = bm.edges.layers.float.get("bevel_weight_edge") is not None
+    except Exception:
+        bevel_weights = False
+    mesh = obj.data
+    smooth_faces = sum(1 for poly in mesh.polygons if poly.use_smooth)
+    return {
+        "edges": len(bm.edges),
+        "manifoldEdges": manifold,
+        "sharpAngleDeg": sharp_angle_deg,
+        "sharpEdges": sharp,
+        "avgDihedralDeg": (sum(angles) / len(angles)) if angles else 0.0,
+        "maxDihedralDeg": max(angles) if angles else 0.0,
+        "bevelModifier": "BEVEL" in modifiers,
+        "bevelWeights": bevel_weights,
+        "weightedNormalModifier": "WEIGHTED_NORMAL" in modifiers,
+        "customNormals": bool(getattr(mesh, "has_custom_normals", False)),
+        "smoothFaces": smooth_faces,
+        "flatFaces": len(mesh.polygons) - smooth_faces,
+    }
+
+
+def _audit_one(obj, sharp_angle_deg=DEFAULT_SHARP_ANGLE):
     import bmesh
 
     mesh = obj.data
@@ -69,6 +106,7 @@ def _audit_one(obj):
         face_count = len(bm.faces)
         vert_count = len(bm.verts)
         edge_count = len(bm.edges)
+        hard = _hard_surface(obj, bm, sharp_angle_deg)
     finally:
         bm.free()
 
@@ -95,6 +133,20 @@ def _audit_one(obj):
         issues.append({"code": "UNAPPLIED_ROTATION", "severity": "low", "count": 1, "detail": "object rotation %s" % (rotation,)})
     if not face_count:
         issues.append({"code": "NO_FACES", "severity": "high", "count": 0, "detail": "mesh has no faces"})
+    if hard["sharpEdges"] and not (hard["bevelModifier"] or hard["bevelWeights"]):
+        issues.append({
+            "code": "HARD_EDGES_UNBEVELED",
+            "severity": "low",
+            "count": hard["sharpEdges"],
+            "detail": "edges sharper than %.1f deg with no bevel modifier or bevel weights" % sharp_angle_deg,
+        })
+    if hard["sharpEdges"] and not (hard["weightedNormalModifier"] or hard["customNormals"]):
+        issues.append({
+            "code": "NO_WEIGHTED_NORMALS",
+            "severity": "low",
+            "count": hard["sharpEdges"],
+            "detail": "hard edges without weighted normals; large faces shade grey/flat",
+        })
 
     return {
         "object": obj.name,
@@ -114,6 +166,7 @@ def _audit_one(obj):
         "scale": list(scale),
         "rotation": list(rotation),
         "modifiers": [mod.type for mod in obj.modifiers],
+        "hardSurface": hard,
         "issues": issues,
     }
 
@@ -122,14 +175,23 @@ def _audit_one(obj):
     "audit",
     "mesh",
     kind="read",
-    args=["objects", "selectionOnly"],
-    help="Per-object topology audit: non-manifold/boundary edges, loose geometry, degenerate faces, n-gons, unapplied transforms.",
+    args=["objects", "selectionOnly", "sharpAngle"],
+    help="Per-object topology audit: non-manifold/boundary edges, loose geometry, degenerate faces, n-gons, unapplied transforms, plus hard-surface facts (sharp edge count, bevels, weighted normals).",
 )
 def audit_mesh(args):
+    sharp_angle = args.get("sharpAngle")
+    if sharp_angle is None:
+        sharp_angle = DEFAULT_SHARP_ANGLE
+    try:
+        sharp_angle = float(sharp_angle)
+    except (TypeError, ValueError):
+        raise OpsError("BAD_ARGS", "sharpAngle must be a number of degrees")
+    if not (0.0 < sharp_angle <= 180.0):
+        raise OpsError("BAD_ARGS", "sharpAngle must be within (0, 180] degrees")
     objects = _meshes(_as_list(args.get("objects")), bool(args.get("selectionOnly")))
     if not objects:
         raise OpsError("NO_TARGETS", "no mesh objects matched", hint="pass objects=['Name'] or select meshes")
-    reports = [_audit_one(obj) for obj in objects]
+    reports = [_audit_one(obj, sharp_angle) for obj in objects]
     totals = {
         "objects": len(reports),
         "verts": sum(item["verts"] for item in reports),
@@ -138,6 +200,9 @@ def audit_mesh(args):
         "boundaryEdges": sum(item["boundaryEdges"] for item in reports),
         "looseVerts": sum(item["looseVerts"] for item in reports),
         "degenerateFaces": sum(item["degenerateFaces"] for item in reports),
+        "ngons": sum(item["ngons"] for item in reports),
+        "sharpEdges": sum(item["hardSurface"]["sharpEdges"] for item in reports),
+        "sharpAngleDeg": sharp_angle,
     }
     high = [issue for item in reports for issue in item["issues"] if issue["severity"] == "high"]
     return {
@@ -153,8 +218,8 @@ def audit_mesh(args):
     "audit",
     "scene",
     kind="read",
-    args=["includeHidden"],
-    help="Scene inventory: object/mesh/material counts, hidden objects, meshes with no material, empty collections.",
+    args=["includeHidden", "manifest", "expected"],
+    help="Scene inventory: object/mesh/material counts, hidden objects, meshes with no material, empty collections. manifest=true adds the object inventory, orphan datablock counts and an unexpected-object diff against expected names.",
 )
 def audit_scene(args):
     bpy = bpy_module()
@@ -168,7 +233,7 @@ def audit_scene(args):
     no_material = [obj.name for obj in pool if obj.type == "MESH" and not obj.data.materials]
     no_faces = [obj.name for obj in pool if obj.type == "MESH" and not obj.data.polygons]
     meshes = [obj for obj in pool if obj.type == "MESH"]
-    return {
+    result = {
         "objects": len(pool),
         "hidden": len(objects) - len(visible),
         "byType": by_type,
@@ -180,6 +245,35 @@ def audit_scene(args):
         "meshWithoutFaces": no_faces[:40],
         "auditedAt": stamp(),
     }
+    if args.get("manifest"):
+        manifest = []
+        for obj in pool:
+            manifest.append({
+                "name": obj.name,
+                "type": obj.type,
+                "visible": not obj.hide_viewport,
+                "hideRender": bool(obj.hide_render),
+                "parent": obj.parent.name if obj.parent else None,
+                "data": obj.data.name if obj.data is not None else None,
+                "modifiers": [mod.type for mod in obj.modifiers],
+            })
+        result["manifest"] = manifest
+        result["orphans"] = {
+            "objects": sum(1 for obj in bpy.data.objects if obj.users == 0),
+            "meshes": sum(1 for mesh in bpy.data.meshes if mesh.users == 0),
+            "materials": sum(1 for mat in bpy.data.materials if mat.users == 0),
+            "images": sum(1 for img in bpy.data.images if img.users == 0),
+        }
+    expected = args.get("expected")
+    if expected is not None:
+        expected_list = _as_list(expected)
+        expected_set = set(expected_list)
+        names = [obj.name for obj in objects]
+        unexpected = [name for name in names if name not in expected_set]
+        result["expected"] = expected_list
+        result["unexpected"] = unexpected
+        result["ok"] = not unexpected
+    return result
 
 
 @registry.register(
