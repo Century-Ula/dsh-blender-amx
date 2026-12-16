@@ -4,6 +4,11 @@ dsh-Blender-Amx follows a simple release cadence; each release is a closed-sourc
 build distributed from the private repository. Entries before 2.0.0 predate the
 rename and are kept verbatim under their original name.
 
+## [2.2.1] - 2026-12-16
+
+- 发布维护：升级版本并发布包含适配器、核心、技能、工具与文档的校验包；功能逻辑不变。
+- English: Release maintenance: version bump and a verified archive containing adapter, core, skills, tools and documentation; no functional changes.
+
 ## [2.2.0] — 2026-12-14
 
 创作能力迭代，工具面与命令面不变（仍是 15 个 `blender_*`，未新增/改名命令、路径或默认数值）。

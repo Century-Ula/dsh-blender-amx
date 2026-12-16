@@ -1,4 +1,4 @@
-# dsh-Blender-Amx（2.2.0）
+# dsh-Blender-Amx（2.2.1）
 
 > DSH 的无头 Blender 控制引擎：15 个 `blender_*` 工具、无头 worker、作业账本与授权契约层。
 

@@ -1,0 +1,474 @@
+{
+  "schema": 2,
+  "name": "dsh-blender-amx",
+  "version": "2.2.1",
+  "archive": "dsh-blender-amx-2.2.1.zip",
+  "archiveBytes": 161817,
+  "archiveSha256": "7252a43ea983f739c2bd58925c723e9bb93f55a11f80df87c041068a15e9f816",
+  "archiveSha256File": "dsh-blender-amx-2.2.1.zip.sha256",
+  "builtAtUtc": "2026-12-16T06:43:26.965Z",
+  "sourceRoot": "dsh-blender-amx",
+  "tool": "packaging/release-tools.mjs",
+  "archiveRoot": "plugin directory root (no extra wrapper directory)",
+  "skippedManifestEntries": [],
+  "generated": [
+    "BUILD_INFO.json",
+    "DEPENDENCIES.md"
+  ],
+  "sourceFileCount": 55,
+  "entryCount": 57,
+  "redactedEntries": [
+    "docs/README.full.md",
+    "docs/RELEASE-v2.0.0.md",
+    "docs/RELEASE-v2.1.0.md",
+    "docs/操作教程.md"
+  ],
+  "runtimeCoverage": {
+    "ok": true,
+    "plugin": "dsh-blender-amx",
+    "runtimeRefCount": 7,
+    "checked": [
+      {
+        "ref": "adapter/plugin.mjs",
+        "pattern": false,
+        "present": true
+      },
+      {
+        "ref": "core/index.mjs",
+        "pattern": false,
+        "present": true
+      },
+      {
+        "ref": "adapter/tools.mjs",
+        "pattern": false,
+        "present": true
+      },
+      {
+        "ref": "icon.svg",
+        "pattern": false,
+        "present": true
+      },
+      {
+        "ref": "locale/*.json",
+        "pattern": true,
+        "matches": 2
+      },
+      {
+        "ref": "package.json",
+        "pattern": false,
+        "present": true
+      },
+      {
+        "ref": "cordis.patch.yml",
+        "pattern": false,
+        "present": true
+      }
+    ],
+    "missing": [],
+    "manifestGaps": [],
+    "archiveFileCount": 57,
+    "archivePaths": [
+      "adapter/api.mjs",
+      "adapter/connection.mjs",
+      "adapter/console.mjs",
+      "adapter/plugin.mjs",
+      "adapter/skill.mjs",
+      "adapter/tools.mjs",
+      "addon/amx_addon.py",
+      "addon/bootstrap.py",
+      "addon/headless_worker.py",
+      "BUILD_INFO.json",
+      "CHANGELOG.md",
+      "cordis.patch.yml",
+      "core/brand.mjs",
+      "core/cli.mjs",
+      "core/discovery.mjs",
+      "core/index.mjs",
+      "core/jobs.mjs",
+      "core/licensing.mjs",
+      "core/ops.mjs",
+      "core/protocol.mjs",
+      "core/session.mjs",
+      "core/transport.mjs",
+      "core/worker.mjs",
+      "DEPENDENCIES.md",
+      "docs/操作教程.md",
+      "docs/配置参考.md",
+      "docs/AI-安装提示词.md",
+      "docs/ARCHITECTURE.md",
+      "docs/contract-manifest.json",
+      "docs/DETAIL.md",
+      "docs/DETAIL.zh.md",
+      "docs/EULA.md",
+      "docs/LICENSING.md",
+      "docs/README.full.md",
+      "docs/RELEASE-v2.0.0.md",
+      "docs/RELEASE-v2.1.0.md",
+      "docs/RELEASE-v2.2.0.md",
+      "docs/ROADMAP.md",
+      "icon.svg",
+      "LICENSE",
+      "locale/en.json",
+      "locale/zh-CN.json",
+      "package.json",
+      "README.md",
+      "skills/amx-modeling/SKILL.md",
+      "tools/args_diff.py",
+      "tools/args_snapshot.py",
+      "tools/build-dist.mjs",
+      "tools/dump_help.py",
+      "tools/extract-contract.mjs",
+      "tools/gen-ops-manifest.mjs",
+      "tools/license-gen.mjs",
+      "tools/parse_single.py",
+      "tools/probe_blend.py",
+      "tools/publish.mjs",
+      "tools/show_build_summary.py",
+      "tools/tank100_selftest.py"
+    ]
+  },
+  "entries": [
+    {
+      "path": "adapter/api.mjs",
+      "bytes": 8308,
+      "sha256": "e56d3e48fceb9acd7280822710a98ee50b64a4bbe8a4d2387d047ec94c914bc5",
+      "method": 8
+    },
+    {
+      "path": "adapter/connection.mjs",
+      "bytes": 1914,
+      "sha256": "22e0dde3cb88b61a119d55ecdfbc52071728afe87d9ac0ff084f3ac7e1082756",
+      "method": 8
+    },
+    {
+      "path": "adapter/console.mjs",
+      "bytes": 11233,
+      "sha256": "e669eab80e3a6f2c7546870c8b7c23e1365992dc7b26aae549479c5e69557a1b",
+      "method": 8
+    },
+    {
+      "path": "adapter/plugin.mjs",
+      "bytes": 13448,
+      "sha256": "a78b1878ab13615dc7f4596f3b7e61703e560afe963bcf3fd6cc85c9ebe5a66f",
+      "method": 8
+    },
+    {
+      "path": "adapter/skill.mjs",
+      "bytes": 5036,
+      "sha256": "56539fe06b46702bffa9504cf6f08ebe7753d28b6bf8269712ce0e0a857d94d1",
+      "method": 8
+    },
+    {
+      "path": "adapter/tools.mjs",
+      "bytes": 30106,
+      "sha256": "5abf2b524c760d05db889dfff2ed6ce13737ae28b3ed5b2e8b593eb003769dfc",
+      "method": 8
+    },
+    {
+      "path": "addon/amx_addon.py",
+      "bytes": 25376,
+      "sha256": "b0e3ee5331ec702db4024037efbb442446802a1deb69ec1f8878d7df74b248ba",
+      "method": 8
+    },
+    {
+      "path": "addon/bootstrap.py",
+      "bytes": 1317,
+      "sha256": "ac8bd124d69a26d0cb697c81ace1bbd46e09d92e35c5c18464ad25f0e4d98aea",
+      "method": 8
+    },
+    {
+      "path": "addon/headless_worker.py",
+      "bytes": 3402,
+      "sha256": "601a6f7904b400c13e1099f2bddf2fbbd85e685fb9a1356f8a5e01653e014b45",
+      "method": 8
+    },
+    {
+      "path": "BUILD_INFO.json",
+      "bytes": 8910,
+      "sha256": "262f618fc973c9674876b41c8612c27364a9e2f512826ecc6f94e3156434d82e",
+      "method": 8
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 14010,
+      "sha256": "a1b1f99c6333ed4fc11246a9c7d9df2c81088868d2388bbe359657dd778253b6",
+      "method": 8
+    },
+    {
+      "path": "cordis.patch.yml",
+      "bytes": 336,
+      "sha256": "f564e2147137d8ccf6bd3160c9ea4b65b8716b059769e5a8a31fa81717c0dd15",
+      "method": 8
+    },
+    {
+      "path": "core/brand.mjs",
+      "bytes": 2512,
+      "sha256": "769391568fa49875cc8866fb8c4901c4aa3d347f3857a1929fab4727f3de478f",
+      "method": 8
+    },
+    {
+      "path": "core/cli.mjs",
+      "bytes": 7497,
+      "sha256": "e6425cfd6cffa05e97c285587f3291e0ec9b2275004adec1dcfbe563c1859f87",
+      "method": 8
+    },
+    {
+      "path": "core/discovery.mjs",
+      "bytes": 7075,
+      "sha256": "500139a00c7240662a505eb21fe4565914bb5be63f256f70f051e8e6e432f0a8",
+      "method": 8
+    },
+    {
+      "path": "core/index.mjs",
+      "bytes": 11168,
+      "sha256": "3417fa0621a31de54eda5161f63f85547d95f62e7fb11b92ec5413382cf5f2bf",
+      "method": 8
+    },
+    {
+      "path": "core/jobs.mjs",
+      "bytes": 5581,
+      "sha256": "7273725864f5fe32b3e93ca546632883d941065c30fd3172b29dce0d3341d445",
+      "method": 8
+    },
+    {
+      "path": "core/licensing.mjs",
+      "bytes": 10122,
+      "sha256": "0a80570178ad661de34feb4a1a30fb74f0f4c60b7aee150f5f93f0b930fa1cb8",
+      "method": 8
+    },
+    {
+      "path": "core/ops.mjs",
+      "bytes": 1619,
+      "sha256": "259daaea3fc279aa04f0fb32f1d6cb1cd3290d0ebfcea9bce009b39384434505",
+      "method": 8
+    },
+    {
+      "path": "core/protocol.mjs",
+      "bytes": 2910,
+      "sha256": "5e9604a96bb149245ac3517fdc58d1912d40aa450d94feb456db8e0964339a18",
+      "method": 8
+    },
+    {
+      "path": "core/session.mjs",
+      "bytes": 6823,
+      "sha256": "8dc5f5216b6f013637c411ef8241b1ae2bbbff7a952a6178dac53c34afde1e8c",
+      "method": 8
+    },
+    {
+      "path": "core/transport.mjs",
+      "bytes": 4867,
+      "sha256": "473429c68977349b4beccd27e26d74f896b25a47039c5b3f9692e92e316b5e75",
+      "method": 8
+    },
+    {
+      "path": "core/worker.mjs",
+      "bytes": 8782,
+      "sha256": "99275756d1d607303ad6c80442c69f00f948ecfcfd03ac8d401ebb3eb3d3859f",
+      "method": 8
+    },
+    {
+      "path": "DEPENDENCIES.md",
+      "bytes": 792,
+      "sha256": "ccc561c6510ddbfd8ce5afb0704740b295629a5ab9bb1add85a10f8a06595cd9",
+      "method": 8
+    },
+    {
+      "path": "docs/操作教程.md",
+      "bytes": 25216,
+      "sha256": "66fe9501b20ac62f95ee711729cf292befa3afb49c23268ed8a3e6ae3a8233e7",
+      "method": 8
+    },
+    {
+      "path": "docs/配置参考.md",
+      "bytes": 19025,
+      "sha256": "2d31fd57127f531f40b79aec1fd0061745ce42f930d39639ca1d51d3382f4fe1",
+      "method": 8
+    },
+    {
+      "path": "docs/AI-安装提示词.md",
+      "bytes": 10177,
+      "sha256": "4ebe814b12c9c7cc61c14ba4d5dc050561b18b8558b8c78963eb4459bc7d8719",
+      "method": 8
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "bytes": 8899,
+      "sha256": "1395e2a764f02129ce85ffad76b87004e2e3c4f409dfba6c3de6f61fb815c7df",
+      "method": 8
+    },
+    {
+      "path": "docs/contract-manifest.json",
+      "bytes": 6362,
+      "sha256": "fab4b94177f0fb1566949705a22ac6734230e8ec6a7beb57c9b73d517d396f13",
+      "method": 8
+    },
+    {
+      "path": "docs/DETAIL.md",
+      "bytes": 4730,
+      "sha256": "5cda587863701d838646951e191131e38354c04bccf08b54bc1587487e8f7c89",
+      "method": 8
+    },
+    {
+      "path": "docs/DETAIL.zh.md",
+      "bytes": 4471,
+      "sha256": "18aa870411ef5d80b0f553a4f30cf0bd98d92b24c1feca445e63da9ebc9e8ada",
+      "method": 8
+    },
+    {
+      "path": "docs/EULA.md",
+      "bytes": 3622,
+      "sha256": "c1922122ff9225a265c981f3626872436bdaae9e2a6893001753b6f40e4b8553",
+      "method": 8
+    },
+    {
+      "path": "docs/LICENSING.md",
+      "bytes": 2984,
+      "sha256": "f2cd21db7d7b4e7711e445826c70ce9d04688c3123a1188d9468ba248dee97db",
+      "method": 8
+    },
+    {
+      "path": "docs/README.full.md",
+      "bytes": 6830,
+      "sha256": "1eadc522bf8c9d94b7ef2bd074b0de421cc626e8165f2baaee617b88750454cd",
+      "method": 8
+    },
+    {
+      "path": "docs/RELEASE-v2.0.0.md",
+      "bytes": 3779,
+      "sha256": "b6d204fb1acb5148b55e0ebe3b7e5f827e214717fc4e4291b90a554aeafe975a",
+      "method": 8
+    },
+    {
+      "path": "docs/RELEASE-v2.1.0.md",
+      "bytes": 5856,
+      "sha256": "90a2aa8fcb8805b6157d1ef41ac64193dfef4f8413b1aaafe234f2261ffbe314",
+      "method": 8
+    },
+    {
+      "path": "docs/RELEASE-v2.2.0.md",
+      "bytes": 3338,
+      "sha256": "51f2288c45e360cb6a4112c93b68e55014c495713c4ae5f0f94fe55d6a6ae804",
+      "method": 8
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "bytes": 17052,
+      "sha256": "93c48592f39bcffd5cd6547f39099e488466279a05556c2d879f2006fd0564b7",
+      "method": 8
+    },
+    {
+      "path": "icon.svg",
+      "bytes": 482,
+      "sha256": "272a2577b7897e828474c63faaa0dd3889a05349090160b7f67d703bc433b359",
+      "method": 8
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 467,
+      "sha256": "311703afe74c6116566584c6c067c64e91549680a6cdab86e0e159ee8dc0835b",
+      "method": 8
+    },
+    {
+      "path": "locale/en.json",
+      "bytes": 231,
+      "sha256": "5599550b0fa9fd61ce2dc3c8527449928a2ec41fa3c3682ea4017579d2197211",
+      "method": 8
+    },
+    {
+      "path": "locale/zh-CN.json",
+      "bytes": 237,
+      "sha256": "c7213ee8ca9853d16d60cf2ab4841d8e663d5a2b42f7895ea7d9e0eca9259e51",
+      "method": 8
+    },
+    {
+      "path": "package.json",
+      "bytes": 1914,
+      "sha256": "e27ea67fc57aa4b28d7313911594f8af27fdb34960ab5b1a70a1c9d818456f6e",
+      "method": 8
+    },
+    {
+      "path": "README.md",
+      "bytes": 4200,
+      "sha256": "0f9c4b7f6ebbe04b700a7f190578ca73b9883c7aa0ddf414468a825888343ae0",
+      "method": 8
+    },
+    {
+      "path": "skills/amx-modeling/SKILL.md",
+      "bytes": 6118,
+      "sha256": "d27375d0691afbe8c56436a9607448b08648353ae41cb296e73c2a0416555a36",
+      "method": 8
+    },
+    {
+      "path": "tools/args_diff.py",
+      "bytes": 3937,
+      "sha256": "24365e940825e54cda2b6039d0cee26abba08fe1d68c79a31ac0e30b2a97da99",
+      "method": 8
+    },
+    {
+      "path": "tools/args_snapshot.py",
+      "bytes": 3014,
+      "sha256": "113da21cfa9ab326801e51ff795b4270706f82a1568b48cbe9c00d194e69236e",
+      "method": 8
+    },
+    {
+      "path": "tools/build-dist.mjs",
+      "bytes": 7759,
+      "sha256": "65f30d6136fa736f712bd78ee75e1a77e659357a098bc233d5f9487d51b51e50",
+      "method": 8
+    },
+    {
+      "path": "tools/dump_help.py",
+      "bytes": 632,
+      "sha256": "d340c72e6708c5c8ffacacb789403db178caa83323d2836dfc832c17afdaccbe",
+      "method": 8
+    },
+    {
+      "path": "tools/extract-contract.mjs",
+      "bytes": 3194,
+      "sha256": "108c9e1f9e52e8133b72832cdd5731f150c3e2d69a81de4b02f17532ead2c9c1",
+      "method": 8
+    },
+    {
+      "path": "tools/gen-ops-manifest.mjs",
+      "bytes": 1312,
+      "sha256": "10a1df2ec7e4ae4e26bec01f57ead52984ed29426fd2712c351eea19156db1de",
+      "method": 8
+    },
+    {
+      "path": "tools/license-gen.mjs",
+      "bytes": 7115,
+      "sha256": "e968f07cb11370e852375c87cd731b65dfe6c6fa7729d48fbd5b7520fdf0b5ae",
+      "method": 8
+    },
+    {
+      "path": "tools/parse_single.py",
+      "bytes": 1006,
+      "sha256": "cd26a12aefbb70b746f57e4a02d4131b95e386dcb79ae9a3ac1d0668b01fb054",
+      "method": 8
+    },
+    {
+      "path": "tools/probe_blend.py",
+      "bytes": 1204,
+      "sha256": "55c55264a59865926761c9b0e4e195e3946254c7e2303514e7a6f5ed3c6a2003",
+      "method": 8
+    },
+    {
+      "path": "tools/publish.mjs",
+      "bytes": 12793,
+      "sha256": "0d0adb0af2b57b7b383aa42a7ee6f68f27b6e5baa14cd510cefd8a3bf4e9ca9f",
+      "method": 8
+    },
+    {
+      "path": "tools/show_build_summary.py",
+      "bytes": 2708,
+      "sha256": "c86e1fad904d6d5d58ef0bd554b7018fe82a9ec4a556f2e48dd074e88684f3d7",
+      "method": 8
+    },
+    {
+      "path": "tools/tank100_selftest.py",
+      "bytes": 4863,
+      "sha256": "d7aa1d2e397eda186c7bc757a6d499e553168e7eab82b2eab68932cb0920e2a0",
+      "method": 8
+    }
+  ]
+}
