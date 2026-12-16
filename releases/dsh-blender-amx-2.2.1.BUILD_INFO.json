@@ -3,10 +3,10 @@
   "name": "dsh-blender-amx",
   "version": "2.2.1",
   "archive": "dsh-blender-amx-2.2.1.zip",
-  "archiveBytes": 161817,
-  "archiveSha256": "7252a43ea983f739c2bd58925c723e9bb93f55a11f80df87c041068a15e9f816",
+  "archiveBytes": 161816,
+  "archiveSha256": "df952cd87522ea37347f4714434f81630c7e02c4c7768ff2ef04e14d94e9c8a1",
   "archiveSha256File": "dsh-blender-amx-2.2.1.zip.sha256",
-  "builtAtUtc": "2026-12-16T06:43:26.965Z",
+  "builtAtUtc": "2026-12-16T06:56:14.570Z",
   "sourceRoot": "dsh-blender-amx",
   "tool": "packaging/release-tools.mjs",
   "archiveRoot": "plugin directory root (no extra wrapper directory)",
@@ -185,7 +185,7 @@
     {
       "path": "BUILD_INFO.json",
       "bytes": 8910,
-      "sha256": "262f618fc973c9674876b41c8612c27364a9e2f512826ecc6f94e3156434d82e",
+      "sha256": "97bb7fedcaada6d3fa6fbaa567dee8e64c7a8b3bb78250226b45c3eba3df1f64",
       "method": 8
     },
     {
